@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北園國中懸賞趣 | 雙系統冒險公會與開發者平台</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Cinzel"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        /* 使用者網站前台背景 */
+        .theme-user {
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.16) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.16) 0px, transparent 50%);
+        }
+
+        /* 開發者後台背景 */
+        .theme-dev {
+            background-color: #090d16;
+            background-image: 
+                radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* 羊皮紙任務卡片 */
+        .parchment-card {
+            background: linear-gradient(145deg, #fdfaf2 0%, #f5ebd6 100%);
+            border: 2px solid #d6c39c;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(214, 195, 156, 0.35);
+            color: #292524;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .parchment-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -10px rgba(245, 158, 11, 0.3), inset 0 0 20px rgba(214, 195, 156, 0.4);
+            border-color: #f59e0b;
+        }
+
+        /* 商城卡片 */
+        .shop-card {
+            background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #334155;
+            transition: all 0.25s ease;
+        }
+        .shop-card:hover {
+            transform: translateY(-4px);
+            border-color: #38bdf8;
+            box-shadow: 0 15px 30px -10px rgba(56, 189, 248, 0.25);
+        }
+
+        /* 印章樣式 */
+        .stamp-completed {
+            border: 3px solid #15803d;
+            color: #15803d;
+            transform: rotate(-10deg);
+            font-weight: 900;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .stamp-pending {
+            border: 3px solid #b45309;
+            color: #b45309;
+            transform: rotate(-6deg);
+            font-weight: 900;
+            background-color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* 等級徽章 */
+        .rank-S { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; box-shadow: 0 0 12px rgba(239, 68, 68, 0.55); }
+        .rank-A { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 0 10px rgba(245, 158, 11, 0.45); }
+        .rank-B { background: linear-gradient(135deg, #06b6d4, #0284c7); color: #fff; }
+        .rank-C { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    </style>
+</head>
+<body id="app-body" class="min-h-screen flex flex-col font-sans antialiased theme-user selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- ==================== 最頂部：雙系統切換導覽列 (使用者網站 vs 開發者網站) ==================== -->
+    <div class="bg-slate-950 border-b border-slate-800 px-4 py-2 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-slate-400">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>嘉義市北園國中 AI 實驗社 · 雙架構雲端平台</span>
+            </div>
+
+            <!-- 雙網站切換器 -->
+            <div class="flex items-center bg-slate-900 p-1 rounded-lg border border-slate-700/80">
+                <button id="sys-switch-user" onclick="switchSystemView('user')" class="px-3 py-1 rounded-md font-bold transition flex items-center gap-1.5 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>🌐 使用者網站（北園懸賞趣前台）</span>
+                </button>
+                <button id="sys-switch-dev" onclick="switchSystemView('dev')" class="px-3 py-1 rounded-md font-bold transition flex items-c
